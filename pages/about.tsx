@@ -1,118 +1,59 @@
-/* eslint-disable react/no-unescaped-entities */
-import { Container } from '@/components/ui/container';
-import { Divider } from '@/components/ui/divider';
-import { Heading } from '@/components/ui/heading';
-import { Tag } from '@/components/ui/tag';
-import { Button } from '@/components/ui/button';
-import React, { useState } from 'react';
-import Paragraph from 'components/utils/Paragraph';
 import Head from 'next/head';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 
-const coolStuff = [
-  'React',
-  'Javascript',
-  'Science',
-  'Illustration',
-  'AI',
-  'Space',
-  'Video Games',
-  'Movies',
-  'Sports',
-  'Books',
-  'Tea',
-];
-
-const AboutScreen = () => {
-  const [show, setShow] = useState(false);
+export default function AboutPage() {
   return (
     <>
       <Head>
         <title>Pranay Yadav | About</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta
           name="description"
-          content="Pranay Yadav | Full stack developer "
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://pranayyadav.vercel.app" />
-        <meta
-          property="og:title"
-          content="Pranay Yadav | Full stack developer "
+          content="How Pranay Yadav approaches dependable product engineering."
         />
       </Head>
-      <main>
-        <Container maxW="container.lg" mt="10">
-          <motion.div
-            initial={{ opacity: 0, y: 80 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div>
-              <Heading
-                as="h1"
-                fontSize={{ base: '28px', md: '32px', lg: '36px' }}
-                mb={4}
-                textTransform="uppercase"
-              >
-                About Me
-              </Heading>
-              <div
-                className="overflow-hidden transition-all duration-300 ease-in-out"
-                style={{ maxHeight: show ? '1000px' : '100px' }}
-              >
-                <Paragraph props={{ fontSize: 'xl', lineHeight: '1.6' }}>
-                  I'm a Software Engineer passionate about building scalable,
-                  high-performance web applications. I specialize in React,
-                  Next.js, and Node.js, combining clean architecture with
-                  practical problem-solving to deliver robust, production-ready
-                  solutions. I enjoy optimizing performance, simplifying complex
-                  UIs, and creating experiences that make a real impact. Outside
-                  of coding, I'm an avid gym-goer, love playing guitar, video
-                  games, football, and cricket, and I never miss a chance to
-                  spend time petting my cat.
-                </Paragraph>
-              </div>
-              <Button
-                size="sm"
-                onClick={() => setShow(!show)}
-                className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                Show {show ? 'Less' : 'More'}
-              </Button>
-            </div>
-            <Divider my={10} />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 80 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <Heading
-              as="h1"
-              fontSize={{ base: '24px', md: '30px', lg: '36px' }}
-              mb={3}
-            >
-              Cool Stuff
-            </Heading>
-            <Paragraph props={{ fontSize: 'xl', lineHeight: '1.6' }}>
-              {coolStuff.map((item) => (
-                <Tag
-                  size="lg"
-                  colorScheme="green"
-                  key={item}
-                  marginY={2}
-                  marginRight={2}
-                >
-                  {item}
-                </Tag>
-              ))}
-            </Paragraph>
-          </motion.div>
-        </Container>
-      </main>
+
+      <article className="article-page" data-od-id="about-article">
+        <p className="eyebrow">About</p>
+        <h1 data-od-id="about-title">Engineering that makes product work feel straightforward.</h1>
+        <p data-od-id="about-intro">
+          I am a software engineer who moves comfortably between product interface, application state,
+          backend contracts, and the operating details that make a release dependable.
+        </p>
+
+        <section data-od-id="about-approach">
+          <h2 data-od-id="about-approach-title">How I work</h2>
+          <p>
+            I like complex product problems with a clear human consequence: a validation rule that saves
+            support time, a dashboard that makes an operation understandable, or a migration that leaves
+            existing users undisturbed.
+          </p>
+          <ul className="principles" data-od-id="about-principles">
+            <li data-od-id="about-principle-user-path">
+              <strong>Start with the user path.</strong>
+              <span>Build the simple, visible path before adding machinery around it.</span>
+            </li>
+            <li data-od-id="about-principle-system">
+              <strong>Respect the existing system.</strong>
+              <span>Compatibility and maintainability are part of the feature, not cleanup work.</span>
+            </li>
+            <li data-od-id="about-principle-proof">
+              <strong>Leave proof behind.</strong>
+              <span>Tests, review, and small feedback loops make change safer for the next person.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section data-od-id="about-next">
+          <h2 data-od-id="about-next-title">What I am looking for</h2>
+          <p>
+            I enjoy collaborative teams that care about product quality, technical clarity, and the
+            patience to make a complicated experience feel calm.
+          </p>
+          <Link className="back-link" data-od-id="about-contact-link" href="/contact">
+            Get in touch
+          </Link>
+        </section>
+      </article>
     </>
   );
-};
-
-export default AboutScreen;
+}
