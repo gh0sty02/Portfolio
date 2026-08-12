@@ -2,6 +2,7 @@ import { profile } from 'data/portfolio';
 import type { ReactNode } from 'react';
 import { PortfolioFrame } from './PortfolioFrame';
 import { PortfolioNav, PortfolioWordmark } from './PortfolioNav';
+import { ThemeToggle } from './ThemeToggle';
 
 type PortfolioShellProps = {
   children: ReactNode;
@@ -15,7 +16,16 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
       </a>
       <header className="site-header" data-od-id="site-header">
         <PortfolioWordmark />
-        <PortfolioNav />
+        <div className="site-actions">
+          <PortfolioNav />
+          <span className="command-hint" data-od-id="command-menu-hint">
+            <span>Menu</span>
+            <kbd>Ctrl</kbd>
+            <span>+</span>
+            <kbd>K</kbd>
+          </span>
+          <ThemeToggle />
+        </div>
       </header>
       <main className="portfolio-main" data-od-id="page-content" id="content">
         {children}
