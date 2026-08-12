@@ -141,6 +141,7 @@ export function CommandPalette() {
               &gt;
             </span>
             <input
+              aria-label="Terminal command"
               autoComplete="off"
               className="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
               data-od-id="command-palette-input"

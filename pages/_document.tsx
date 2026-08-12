@@ -10,8 +10,13 @@ const themeInitializer = `
           ? 'dark'
           : 'light';
       document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        'content',
+        theme === 'dark' ? '#1d1f24' : '#fcfcfc'
+      );
     } catch {
       document.documentElement.dataset.theme = 'light';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fcfcfc');
     }
   })();
 `;
