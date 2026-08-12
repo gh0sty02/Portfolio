@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
 
@@ -43,8 +44,11 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       type="button"
     >
-      <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span>
-      <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+      {theme === 'dark' ? (
+        <Sun aria-hidden="true" size={15} strokeWidth={1.5} />
+      ) : (
+        <Moon aria-hidden="true" size={15} strokeWidth={1.5} />
+      )}
     </button>
   );
 }

@@ -18,12 +18,6 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
         <PortfolioWordmark />
         <div className="site-actions">
           <PortfolioNav />
-          <span className="command-hint" data-od-id="command-menu-hint">
-            <span>Menu</span>
-            <kbd>Ctrl</kbd>
-            <span>+</span>
-            <kbd>K</kbd>
-          </span>
           <ThemeToggle />
         </div>
       </header>
