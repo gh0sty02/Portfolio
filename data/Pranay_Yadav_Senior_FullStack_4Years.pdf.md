@@ -1,0 +1,19 @@
+# Pranay Yadav
+
++91-9096016946*|*pranayyadav08@gmail.com*|*github.com/gh0sty02*|*pranayyadav.vercel.app*|*linkedin.com/in/pranayyadav02
+
+Professional Summary Senior Software Engineerwith4+ yearsbuilding scalable, full-stack systems across frontend (React, TypeScript, Next.js), backend (NestJS, GraphQL, CQRS), andAI/ML(Python, LangChain). Delivered pixel-perfect, accessible interfaces across 400+ clients, cut onboarding time45%, and solo-built anAI-powered budget forecasting systemusing hybrid retrieval and pgvector, projected to cut planning effort30-35%. Also shipped ahuman-in-the-loop AI coding agentreducing dev cycles by 60%. Deep expertise inGraphQL,SSR, web performance optimization, and AI-driven product features.
+
+## Work Experience
+
+Senior Software Engineer Aug 2024 – Present *Dentsu Pune, India* *•*Architected anAI-powered budget forecasting systemusing RAG (Retrieval-Augmented Generation) with hybrid retrieval over historical client plans in pgvector, feeding retrieved context to an LLM via LangChain and LangGraph to generate recommendations, projected to cut planning effort30-35%. *•*Reduced dev cycle time60% per ticketby building ahuman-in-the-loop AI coding agentthat takes a Jira ticket and outputs code, unit tests, and Playwright E2E tests. *•*Owned45%of dev work building the UI (React) and CQRS-based GraphQL backend (NestJS) forData Definition Manager’s first release, cutting onboarding time40%across 400+ clients. *•*Led a team of3 engineersmigrating frontend clients to GraphQL, boosting performance30%through Apollo Client caching optimization. *•*Led a team of2 developersto integrate Data Definition Manager with legacy apps for its release, owning45%of total integration work. *•*Recovered12 hours of client downtimeby resolving3 critical production bugsunder live SLA pressure. Frontend Developer June 2022 – July 2024 *Netskope Remote* *•*Reduced diagnostic time50%for100+ usersby building pixel-perfect enterprise dashboards inReact, TypeScript, and D3.jsfrom Figma designs, ensuring design fidelity across all breakpoints. *•*Cut troubleshooting time65%for300+ clientsby architecting a high-traffic web portal usingmobile-firstandWCAG accessibility standards with responsive, cross-browser compatible layouts. *•*Processed100MB+ files 50% fasterby building a multi-threaded HAR file sanitizer withWeb Workers, offloading compute off the main thread for zero UI blocking. *•*Cut bundle size30%and load time35%by modernizing legacy jQuery toCSS3/ES6+viaWebpackandESLint, maintaining full cross-browser compatibility.
+
+Projects
+
+<u>ConverseX</u> *|Next.js, TypeScript, Socket.IO, Prisma, PostgreSQL, LiveKit* *•*Builtscalable real-time chat applicationwithNext.js SSRandSocket.IO, handling100+ concurrent connections with low-latency messaging. *•*Implementedresponsive, accessible UIwith infinite scroll andZustandstate management; integratedLiveKitfor WebRTC-based video and audio streaming, with role-based auth (Clerk) and CI/CD via GitHub Actions.
+
+Technical Skills Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3, Python, SQL Frameworks & Libraries: React.js, Next.js, Redux Toolkit, Zustand, React Query, D3.js, Node.js, NestJS, FastAPI AI/ML: LangChain, LangGraph, Retrieval-Augmented Generation (RAG), Hybrid Retrieval, BM25, Hugging Face Embeddings (Nomic Embed), pgvector Tooling: Webpack, ESLint, Babel, Rush, Web Workers, Web Components, WebRTC, Git, GitHub Actions, CI/CD, Docker APIs & Data: GraphQL (Apollo Client), RESTful APIs, WebSockets, Prisma, PostgreSQL, MongoDB, Redis Standards: Web Performance Optimization, Server-Side Rendering (SSR), Responsive Design, Cross-Browser Compatibility, Web Content Accessibility Guidelines (WCAG), Mobile-First, Design Fidelity Testing: Jest, React Testing Library, Playwright, TDD
+
+Education
+
+Atharva College of Engineering (Mumbai University)Mumbai, India *Bachelor of Engineering in Computer Science Aug 2018 – June 2022*

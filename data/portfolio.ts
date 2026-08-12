@@ -3,7 +3,6 @@ import {
   SiDocker,
   SiJest,
   SiNodedotjs,
-  SiOpenai,
   SiReact,
   SiTypescript,
 } from 'react-icons/si';
@@ -36,6 +35,13 @@ export type WritingLink = {
   meta: string;
 };
 
+export type PublishedArticle = {
+  title: string;
+  summary: string;
+  platform: 'Hashnode';
+  url: string;
+};
+
 export type ContactLink = {
   label: string;
   detail: string;
@@ -43,6 +49,11 @@ export type ContactLink = {
 };
 
 export type ExperienceRecord = {
+  number: string;
+  chapter: string;
+  company: string;
+  role: string;
+  period: string;
   title: string;
   scope: string;
   summary: string;
@@ -70,6 +81,8 @@ export const profile = {
   availability: '',
 };
 
+export const siteUrl = 'https://pranayyadav.vercel.app';
+
 export const featuredProjects: FeaturedProject[] = [
   {
     name: 'Devkit',
@@ -94,18 +107,6 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['FastAPI', 'LangGraph', 'RAG'],
   },
   {
-    name: 'ConverseX',
-    summary:
-      'A Discord-style collaboration app with SSR, Socket.IO messaging, Prisma-backed persistence, Clerk auth, infinite scroll, Zustand state, and LiveKit WebRTC audio/video.',
-    category: 'Realtime UX',
-    status: 'ready',
-    size: 'small',
-    image: '/conversex.png',
-    liveUrl: 'https://conversex.onrender.com/',
-    githubUrl: 'https://github.com/gh0sty02/ConverseX',
-    tags: ['Next.js', 'Socket.IO', 'LiveKit'],
-  },
-  {
     name: 'Flowify',
     summary:
       'A Trello-inspired project management app built with Next.js, Shadcn UI, Tailwind, Prisma, Stripe, and MySQL for board-based workflows.',
@@ -116,6 +117,18 @@ export const featuredProjects: FeaturedProject[] = [
     liveUrl: 'https://flowify.vercel.app',
     githubUrl: 'https://github.com/gh0sty02/Flowify',
     tags: ['Next.js', 'Prisma', 'Stripe'],
+  },
+  {
+    name: 'ConverseX',
+    summary:
+      'A Discord-style collaboration app with SSR, Socket.IO messaging, Prisma-backed persistence, Clerk auth, infinite scroll, Zustand state, and LiveKit WebRTC audio/video.',
+    category: 'Realtime UX',
+    status: 'ready',
+    size: 'small',
+    image: '/conversex.png',
+    liveUrl: 'https://conversex.onrender.com/',
+    githubUrl: 'https://github.com/gh0sty02/ConverseX',
+    tags: ['Next.js', 'Socket.IO', 'LiveKit'],
   },
   {
     name: 'Stonkify',
@@ -159,39 +172,38 @@ export const infoPanels: InfoPanel[] = [
 
 export const experienceRecords: ExperienceRecord[] = [
   {
-    title: 'Product systems',
-    scope: 'Frontend + backend contracts',
+    number: '01',
+    chapter: 'Product delivery',
+    company: 'Dentsu',
+    role: 'Senior Software Engineer',
+    period: 'Aug 2024 - Present',
+    title: 'Building products and better ways to build them',
+    scope: 'Dentsu',
     summary:
-      'Building self-serve product workflows that replace brittle configuration paths with clear validation, safer editing, and maintainable domain contracts.',
+      'I build the product itself, then improve the way the team ships it. That means practical interfaces, reliable APIs, and automation that gives engineers more time for the hard parts.',
     highlights: [
-      'Self-serve validation and configuration flows.',
-      'GraphQL and Apollo Client migration work.',
-      'Backward-compatible changes in mature codebases.',
-      'Production debugging under live constraints.',
+      'Built an AI budget-forecasting tool that searches past client plans before generating recommendations, with the potential to reduce planning effort by 30 to 35%.',
+      'Created a human-reviewed coding agent that turns Jira tickets into code and tests, reducing development time per ticket by 60%.',
+      'Owned 45% of the first Data Definition Manager release across its React interface and NestJS GraphQL API, reducing onboarding time by 40% for more than 400 clients.',
+      'Led a three-engineer migration to GraphQL and improved client performance by 30% through better Apollo caching.',
+      'Helped connect the new product to legacy applications and resolved three critical production issues, recovering 12 hours of client downtime.',
     ],
   },
   {
-    title: 'Frontend infrastructure',
-    scope: 'Dashboards + support tooling',
+    number: '02',
+    chapter: 'Interfaces for complex work',
+    company: 'Netskope',
+    role: 'Frontend Developer',
+    period: 'Jun 2022 - Jul 2024',
+    title: 'Making complex data easier to use',
+    scope: 'Netskope',
     summary:
-      'Creating responsive, accessible, data-heavy interfaces with attention to performance, cross-browser reliability, and diagnostic clarity.',
+      'I worked on dashboards and support tools for people who needed answers quickly. The job was to make heavy data, large files, and everyday troubleshooting feel clear and responsive.',
     highlights: [
-      'Enterprise dashboards with React, TypeScript, and D3.js.',
-      'High-traffic support portals and troubleshooting flows.',
-      'Web Worker processing for large client-side files.',
-      'Legacy modernization with CSS3, ES6+, and Webpack.',
-    ],
-  },
-  {
-    title: 'Automation and quality',
-    scope: 'AI workflows + test coverage',
-    summary:
-      'Using automation where it reduces repeated engineering effort, while keeping review, tests, and human judgment in the loop.',
-    highlights: [
-      'Human-in-the-loop coding agent workflows.',
-      'Jest and React Testing Library for unit coverage.',
-      'Playwright for browser-level confidence.',
-      'Peer review and TDD practices around risky changes.',
+      'Built React, TypeScript, and D3 dashboards from Figma designs, cutting diagnostic time by 50% for more than 100 users.',
+      'Designed an accessible, mobile-first support portal that reduced troubleshooting time by 65% for more than 300 clients.',
+      'Built a multi-threaded HAR file sanitizer with Web Workers, processing 100MB-plus files 50% faster without blocking the interface.',
+      'Modernized a legacy jQuery application with CSS3, ES6+, Webpack, and ESLint, cutting bundle size by 30% and load time by 35%.',
     ],
   },
 ];
@@ -200,29 +212,27 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Languages',
     icon: SiTypescript,
-    featured: ['TypeScript', 'JavaScript ES6+', 'Python', 'SQL'],
-    all: ['TypeScript', 'JavaScript ES6+', 'Python', 'SQL', 'HTML5', 'CSS3'],
+    featured: ['TypeScript', 'JavaScript', 'Python', 'SQL'],
+    all: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'],
   },
   {
-    title: 'Frontend',
+    title: 'Interface',
     icon: SiReact,
-    featured: ['React', 'Next.js', 'D3.js', 'Tailwind'],
+    featured: ['React', 'Next.js', 'D3', 'Tailwind CSS'],
     all: [
-      'React.js',
+      'React',
       'Next.js',
-      'D3.js',
+      'D3',
       'Tailwind CSS',
       'Redux Toolkit',
       'Zustand',
       'React Query',
-      'Responsive Design',
-      'Mobile-first UI',
       'WCAG',
       'SSR',
     ],
   },
   {
-    title: 'Backend & Data',
+    title: 'Backend',
     icon: SiNodedotjs,
     featured: ['Node.js', 'NestJS', 'GraphQL', 'Prisma'],
     all: [
@@ -230,9 +240,9 @@ export const skillCategories: SkillCategory[] = [
       'NestJS',
       'CQRS',
       'GraphQL',
-      'Apollo Client',
-      'REST APIs',
-      'WebSockets',
+      'Apollo',
+      'REST',
+      'WebSocket',
       'Prisma',
       'PostgreSQL',
       'MongoDB',
@@ -240,7 +250,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'Testing',
+    title: 'Quality',
     icon: SiJest,
     featured: ['Jest', 'React Testing Library', 'Playwright', 'TDD'],
     all: [
@@ -248,35 +258,26 @@ export const skillCategories: SkillCategory[] = [
       'React Testing Library',
       'Playwright',
       'TDD',
-      'Peer reviews',
+      'Peer review',
       'Regression testing',
     ],
   },
   {
-    title: 'Platform & Tooling',
+    title: 'Tooling and learning',
     icon: SiDocker,
     featured: ['Docker', 'GitHub Actions', 'Web Workers', 'CI/CD'],
     all: [
       'Docker',
-      'Git',
       'GitHub Actions',
       'CI/CD',
       'Webpack',
-      'Babel',
-      'ESLint',
       'Web Workers',
-      'Web Components',
       'WebRTC',
-      'Cross-browser compatibility',
-      'Web performance optimization',
+      'AI agents',
+      'RAG',
+      'LangGraph',
+      'OpenAI SDK',
     ],
-  },
-  {
-    title: 'Currently learning',
-    note: 'Learning in public.',
-    icon: SiOpenai,
-    featured: ['AI Agents', 'RAG', 'LangGraph', 'OpenAI SDK'],
-    all: ['AI Agents', 'RAG', 'LangGraph', 'OpenAI SDK'],
   },
 ];
 
@@ -285,15 +286,32 @@ export const writingLinks: WritingLink[] = [
     title: 'Hashnode',
     platform: 'Hashnode',
     url: 'https://pranayyadav.hashnode.dev/',
-    meta: 'Articles',
-    body: 'Long-form technical writing and engineering notes on the stuff I build and break.',
+    meta: 'Technical articles',
+    body: 'Longer engineering notes on the systems, trade-offs, and implementation details behind the work.',
   },
   {
     title: 'LinkedIn',
     platform: 'LinkedIn',
     url: 'https://www.linkedin.com/in/pranayyadav02/',
-    meta: 'Learning in public',
-    body: 'Day-to-day updates on what I am learning, building, and figuring out beyond the codebase.',
+    meta: 'Build in public',
+    body: 'A running series on building Synaptic, plus practical lessons from product engineering work.',
+  },
+];
+
+export const publishedArticles: PublishedArticle[] = [
+  {
+    title: "JavaScript Is Single-Threaded. Until It Isn't.",
+    summary:
+      'A practical look at how JavaScript handles work beyond the main thread.',
+    platform: 'Hashnode',
+    url: 'https://pranayyadav.hashnode.dev/javascript-is-single-threaded-until-it-isnt',
+  },
+  {
+    title: 'Algorithms Are Stalking You, and You Probably Like It.',
+    summary:
+      'A plain-language introduction to the patterns that quietly shape everyday software.',
+    platform: 'Hashnode',
+    url: 'https://pranayyadav.hashnode.dev/algorithms-are-stalking-you-and-you-probably-like-it',
   },
 ];
 

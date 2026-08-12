@@ -2,9 +2,8 @@ import 'styles/globals.css';
 import type { NextPage } from 'next';
 import type { AppProps } from 'next/app';
 import type { ReactElement, ReactNode } from 'react';
-import { ThemeProvider } from '@/components/theme/theme-provider';
-import Footer from 'components/Layout/Footer';
-import Navbar from 'components/Layout/Navbar';
+import { EasterEggs } from '@/components/easter-eggs/EasterEggs';
+import { PortfolioShell } from '@/components/portfolio/PortfolioShell';
 
 type NextPageWithLayout = NextPage & {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -17,15 +16,14 @@ type AppPropsWithLayout = AppProps & {
 function MyApp({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout =
     Component.getLayout ??
-    ((page: ReactElement) => (
-      <>
-        <Navbar />
-        {page}
-        <Footer />
-      </>
-    ));
+    ((page: ReactElement) => <PortfolioShell>{page}</PortfolioShell>);
 
-  return <ThemeProvider>{getLayout(<Component {...pageProps} />)}</ThemeProvider>;
+  return (
+    <>
+      {getLayout(<Component {...pageProps} />)}
+      <EasterEggs />
+    </>
+  );
 }
 
 export default MyApp;

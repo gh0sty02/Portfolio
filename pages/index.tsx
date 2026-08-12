@@ -1,90 +1,113 @@
-import { ContactLinks } from '@/components/portfolio/ContactLinks';
-import { ExperienceTimeline } from '@/components/portfolio/ExperienceTimeline';
-import { PortfolioFrame } from '@/components/portfolio/PortfolioFrame';
-import { PortfolioNav } from '@/components/portfolio/PortfolioNav';
-import { HeroPortfolio } from '@/components/portfolio/HeroPortfolio';
-import { InfoPanels } from '@/components/portfolio/InfoPanels';
-import { ProjectGallery } from '@/components/portfolio/ProjectGallery';
-import { SectionHeader } from '@/components/portfolio/SectionHeader';
-import { SkillsStack } from '@/components/portfolio/SkillsStack';
-import { WritingPanels } from '@/components/portfolio/WritingPanels';
+import { Seo } from '@/components/portfolio/Seo';
+import { featuredProjects, profile, siteUrl } from '@/data/portfolio';
 import type { NextPage } from 'next';
-import Head from 'next/head';
-import { MotionConfig, motion } from 'framer-motion';
-import type { ReactElement } from 'react';
+import Image from 'next/image';
 
-const Home: NextPage & { getLayout?: (page: ReactElement) => ReactElement } = () => {
-  return (
-    <>
-      <Head>
-        <title>Pranay Yadav | Portfolio</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <meta
-          name="description"
-          content="Visual portfolio of selected work, field notes, and public writing by Pranay Yadav."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://pranayyadav.vercel.app" />
-        <meta property="og:title" content="Pranay Yadav | Portfolio" />
-        <meta
-          property="og:description"
-          content="Selected work and field notes from a full-stack engineer working with React, Next.js, and APIs."
-        />
-      </Head>
-
-      <HeroPortfolio />
-
-      <main>
-        <section id="work" className="border-b border-portfolio-line">
-          <SectionHeader eyebrow="01 / Work" title="Project records" />
-          <ProjectGallery />
-        </section>
-
-        <section id="info" className="border-b border-portfolio-line">
-          <SectionHeader eyebrow="02 / Info" title="Short bio, stack, and experience." />
-          <InfoPanels />
-        </section>
-
-        <section id="experience" className="border-b border-portfolio-line">
-          <SectionHeader eyebrow="03 / Experience" title="Teams, systems, and production delivery." />
-          <ExperienceTimeline />
-        </section>
-
-        <section id="skills" className="border-b border-portfolio-line">
-          <SectionHeader eyebrow="04 / Skills" title="A stacked technical toolkit." />
-          <SkillsStack />
-        </section>
-
-        <section id="writing" className="border-b border-portfolio-line">
-          <SectionHeader eyebrow="05 / Writing" title="Writing and public trail." />
-          <WritingPanels />
-        </section>
-
-        <section id="contact" className="grid grid-cols-1 border-b border-portfolio-line lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)]">
-          <motion.h2
-            className="border-b border-portfolio-line p-[clamp(24px,5vw,54px)] font-portfolio-heading text-[clamp(3rem,11vw,7.5rem)] font-extrabold leading-[0.94] text-portfolio-ink lg:border-b-0 lg:border-r"
-            initial={{ opacity: 0, y: 22 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            viewport={{ once: true, margin: '-90px' }}
-            whileInView={{ opacity: 1, y: 0 }}
-          >
-            Reach out.
-          </motion.h2>
-          <ContactLinks />
-        </section>
-      </main>
-    </>
-  );
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: siteUrl,
+  jobTitle: 'Senior Software Engineer',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Dentsu',
+  },
+  sameAs: [
+    'https://github.com/gh0sty02',
+    'https://www.linkedin.com/in/pranayyadav02/',
+    'https://pranayyadav.hashnode.dev/',
+  ],
 };
 
-Home.getLayout = function getLayout(page: ReactElement) {
+const Home: NextPage = () => {
   return (
-    <MotionConfig reducedMotion="user">
-      <PortfolioFrame>
-        <PortfolioNav />
-        {page}
-      </PortfolioFrame>
-    </MotionConfig>
+    <>
+      <Seo
+        description="Portfolio of Pranay Yadav, a Senior Software Engineer building web products, product systems, and practical engineering tools."
+        title="Projects"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        type="application/ld+json"
+      />
+
+      <div data-od-id="work-page">
+        <section className="page-intro" data-od-id="work-hero">
+          <p className="home-greeting" data-od-id="work-hero-eyebrow">
+            Hi, I&apos;m Pranay.
+          </p>
+          <h1 className="page-title" data-od-id="work-title">
+            Projects, with the engineering behind them.
+          </h1>
+          <p className="page-lead" data-od-id="work-hero-copy">
+            I&apos;m a Senior Software Engineer at Dentsu, building web products,
+            the systems that support them, and practical tools that help teams
+            ship with confidence.
+          </p>
+        </section>
+
+        <section aria-label="Projects" data-od-id="work-projects">
+          <div className="project-shelf" data-od-id="project-shelf">
+            {featuredProjects.map((project, index) => {
+              const href = project.liveUrl ?? project.githubUrl;
+
+              if (!href) {
+                return null;
+              }
+
+              return (
+                <a
+                  aria-label={`Open ${project.name} in a new tab`}
+                  className="project-card"
+                  data-od-id={`project-card-${project.name.toLowerCase()}`}
+                  href={href}
+                  key={project.name}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <p className="project-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <p className="project-category">{project.category}</p>
+                  <h2 data-od-id={`project-${project.name.toLowerCase()}-title`}>
+                    {project.name}
+                  </h2>
+                  <p>{project.summary}</p>
+                  <span aria-hidden="true" className="project-open">
+                    View project ↗
+                  </span>
+                  <div className="project-image">
+                    {project.image ? (
+                      <Image
+                        alt={`${project.name} product preview`}
+                        height={540}
+                        src={project.image}
+                        style={{ objectPosition: project.imagePosition ?? 'top' }}
+                        unoptimized={project.image.endsWith('.svg')}
+                        width={960}
+                      />
+                    ) : (
+                      <span className="project-placeholder">
+                        {project.name} preview coming soon
+                      </span>
+                    )}
+                  </div>
+                  <ul
+                    aria-label={`${project.name} technology stack`}
+                    className="project-tags"
+                  >
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    </>
   );
 };
 

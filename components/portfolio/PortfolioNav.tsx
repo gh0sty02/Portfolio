@@ -1,68 +1,40 @@
 import { profile } from 'data/portfolio';
-import { cn } from '@/lib/utils';
-import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 
 const links = [
-  { label: 'Work', href: '#work', id: 'work' },
-  { label: 'Info', href: '#info', id: 'info' },
-  { label: 'Experience', href: '#experience', id: 'experience' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Writing', href: '#writing', id: 'writing' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
+  { label: 'Work', href: '/' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'About', href: '/about' },
+  { label: 'Skills', href: '/skills' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function PortfolioNav() {
-  const [activeId, setActiveId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) {
-          setActiveId(visible.target.id);
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  const { pathname } = useRouter();
 
   return (
-    <>
-      <a
-        className="sr-only z-50 bg-portfolio-accent px-3 py-2 font-portfolio-mono text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        href="#work"
-      >
-        Skip to work
-      </a>
-      <nav
-        aria-label="Primary navigation"
-        className="grid grid-cols-1 gap-3 border-b border-portfolio-line px-4 py-3 font-portfolio-mono text-[12px] font-semibold uppercase text-portfolio-muted sm:grid-cols-[1fr_auto] sm:items-center sm:text-[13px]"
-      >
-        <a className="text-portfolio-ink no-underline" href="#top">
-          {profile.name} / Portfolio
+    <nav aria-label="Primary navigation" className="site-nav" data-od-id="primary-navigation">
+      {links.map((link) => (
+        <a
+          aria-current={pathname === link.href ? 'page' : undefined}
+          data-od-id={`nav-${link.label.toLowerCase()}`}
+          href={link.href}
+          key={link.href}
+        >
+          {link.label}
         </a>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              className={cn(
-                'no-underline underline-offset-4 transition-colors hover:text-portfolio-accent focus-visible:text-portfolio-accent',
-                activeId === link.id && 'text-portfolio-ink underline'
-              )}
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
-    </>
+      ))}
+    </nav>
+  );
+}
+
+export function PortfolioWordmark() {
+  return (
+    // The brief explicitly requires a real anchor href for all internal navigation.
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
+    <a className="wordmark" data-od-id="wordmark" href="/">
+      {profile.name}
+    </a>
   );
 }
