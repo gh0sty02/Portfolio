@@ -16,8 +16,8 @@ export default function AboutPage() {
         <p className="eyebrow">About</p>
         <h1 data-od-id="about-title">Engineering that makes product work feel straightforward.</h1>
         <p data-od-id="about-intro">
-          I am a software engineer who moves comfortably between product interface, application state,
-          backend contracts, and the operating details that make a release dependable.
+          I build the parts of a product people use, the systems that keep them working,
+          and the details that make a release dependable.
         </p>
 
         <section data-od-id="about-approach">

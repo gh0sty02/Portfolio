@@ -57,6 +57,7 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
+        mono: ['var(--font-mono)', 'monospace'],
         poppins: ['var(--font-poppins)', 'sans-serif'],
         roboto: ['var(--font-roboto-mono)', 'monospace'],
         russo: ['var(--font-russo-one)', 'cursive'],

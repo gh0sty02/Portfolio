@@ -23,8 +23,8 @@ const Home: NextPage = () => {
             Projects, with the engineering behind them.
           </h1>
           <p className="page-lead" data-od-id="work-hero-copy">
-            I build product interfaces, backend contracts, and the tooling that
-            makes a small team move with more confidence.
+            I build web products, the systems that support them, and practical
+            tools that help teams ship with confidence.
           </p>
         </section>
 
@@ -39,7 +39,7 @@ const Home: NextPage = () => {
 
               return (
                 <a
-                  aria-label={`View ${project.name}`}
+                  aria-label={`Open ${project.name} in a new tab`}
                   className="project-card"
                   data-od-id={`project-card-${project.name.toLowerCase()}`}
                   href={href}
@@ -55,6 +55,9 @@ const Home: NextPage = () => {
                     {project.name}
                   </h2>
                   <p>{project.summary}</p>
+                  <span aria-hidden="true" className="project-open">
+                    View project ↗
+                  </span>
                   <div className="project-image">
                     {project.image ? (
                       <Image

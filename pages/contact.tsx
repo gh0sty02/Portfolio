@@ -54,8 +54,8 @@ export default function ContactPage() {
         <section className="contact-help" data-od-id="contact-availability">
           <h2 data-od-id="contact-availability-title">What to include</h2>
           <p>
-            A short note about the product, the problem, and the team context is enough to start. No contact
-            form means no waiting or lost message state.
+            Send a short note about the product, the problem, and your team.
+            Email is the quickest way to reach me.
           </p>
         </section>
       </section>

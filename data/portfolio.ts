@@ -174,7 +174,7 @@ export const experienceRecords: ExperienceRecord[] = [
     chapter: 'Product delivery',
     company: 'Dentsu',
     role: 'Senior Software Engineer',
-    period: 'Aug 2024 - Current',
+    period: 'Aug 2024 - Present',
     title: 'Building products and better ways to build them',
     scope: 'Dentsu',
     summary:

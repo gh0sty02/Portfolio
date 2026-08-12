@@ -227,6 +227,13 @@ img {
   line-height: 1.65;
 }
 
+.project-open {
+  display: inline-block;
+  margin: -0.45rem 0 1.25rem;
+  color: var(--fg);
+  font: 0.72rem/1.4 var(--font-mono);
+}
+
 .project-image {
   display: grid;
   min-height: 13rem;
@@ -523,6 +530,8 @@ img {
   }
 
   .site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
     justify-content: flex-start;
     margin-top: 1.25rem;
   }
