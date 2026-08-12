@@ -53,6 +53,9 @@ const ExperiencePage = () => {
             </div>
             <div>
               <h2 data-od-id={`experience-${record.number}-title`}>{record.title}</h2>
+              <p className="timeline-focus" data-od-id={`experience-${record.number}-focus`}>
+                Role focus
+              </p>
               <p className="timeline-summary" data-od-id={`experience-${record.number}-summary`}>
                 {record.summary}
               </p>
@@ -74,7 +77,7 @@ const ExperiencePage = () => {
         {/* The brief requires routed internal links. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="back-link" data-od-id="experience-work-link" href="/">
-          View selected work
+          View projects
         </a>
       </section>
     </>

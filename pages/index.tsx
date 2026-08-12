@@ -17,7 +17,7 @@ const Home: NextPage = () => {
       <div data-od-id="work-page">
         <section className="page-intro" data-od-id="work-hero">
           <p className="eyebrow" data-od-id="work-hero-eyebrow">
-            Selected work
+            Projects
           </p>
           <h1 className="page-title" data-od-id="work-title">
             Projects, with the engineering behind them.
@@ -26,9 +26,12 @@ const Home: NextPage = () => {
             I build web products, the systems that support them, and practical
             tools that help teams ship with confidence.
           </p>
+          <p className="current-role" data-od-id="work-current-role">
+            Currently: Senior Software Engineer at Dentsu
+          </p>
         </section>
 
-        <section aria-label="Selected projects" data-od-id="work-projects">
+        <section aria-label="Projects" data-od-id="work-projects">
           <div className="project-shelf" data-od-id="project-shelf">
             {featuredProjects.map((project, index) => {
               const href = project.liveUrl ?? project.githubUrl;

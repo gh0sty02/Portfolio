@@ -28,7 +28,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
         <span>{profile.name} · Software engineer</span>
         {/* The brief explicitly requires a real anchor href for all internal navigation. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a data-od-id="footer-work-link" href="/">Selected work</a>
+        <a data-od-id="footer-work-link" href="/">Work</a>
       </footer>
     </PortfolioFrame>
   );

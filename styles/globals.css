@@ -204,6 +204,12 @@ img {
   line-height: 1.7;
 }
 
+.current-role {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--font-mono);
+}
+
 .back-link,
 .text-link {
   font-weight: 600;
@@ -344,14 +350,27 @@ img {
   letter-spacing: -0.035em;
 }
 
+.timeline-focus {
+  margin: 1.5rem 0 0.35rem;
+  color: var(--muted);
+  font: 0.72rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .timeline-summary,
 .article-page p,
 .empty-state p,
 .contact-card p,
 .contact-help p {
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.timeline-summary {
+  max-width: 55ch;
+  margin: 0;
 }
 
 .timeline-list,
