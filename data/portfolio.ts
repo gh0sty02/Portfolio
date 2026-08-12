@@ -81,6 +81,8 @@ export const profile = {
   availability: '',
 };
 
+export const siteUrl = 'https://pranayyadav.vercel.app';
+
 export const featuredProjects: FeaturedProject[] = [
   {
     name: 'Devkit',

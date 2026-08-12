@@ -1,16 +1,17 @@
 import { CopyEmailButton } from '@/components/portfolio/CopyEmailButton';
+import { Seo } from '@/components/portfolio/Seo';
 import { contactLinks, profile } from 'data/portfolio';
-import Head from 'next/head';
 
 export default function ContactPage() {
   const secondaryLinks = contactLinks.filter((link) => link.label !== 'Email');
 
   return (
     <>
-      <Head>
-        <title>Pranay Yadav | Contact</title>
-        <meta name="description" content="Contact Pranay Yadav about product and engineering work." />
-      </Head>
+      <Seo
+        description="Contact Pranay Yadav to discuss product engineering, web applications, or thoughtful technical collaboration."
+        path="/contact"
+        title="Contact"
+      />
 
       <section className="page-intro" data-od-id="contact-hero">
         <p className="eyebrow">Contact</p>

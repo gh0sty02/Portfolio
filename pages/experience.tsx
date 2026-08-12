@@ -1,16 +1,14 @@
 import { experienceRecords } from 'data/portfolio';
-import Head from 'next/head';
+import { Seo } from '@/components/portfolio/Seo';
 
 const ExperiencePage = () => {
   return (
     <>
-      <Head>
-        <title>Pranay Yadav | Experience</title>
-        <meta
-          name="description"
-          content="Pranay Yadav's experience building product software, useful internal tools, and faster engineering workflows."
-        />
-      </Head>
+      <Seo
+        description="Experience building product software, internal tools, and efficient engineering workflows at Dentsu and Netskope."
+        path="/experience"
+        title="Experience"
+      />
 
       <section
         aria-labelledby="experience-title"

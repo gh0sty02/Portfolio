@@ -1,5 +1,5 @@
 import { skillCategories } from 'data/portfolio';
-import Head from 'next/head';
+import { Seo } from '@/components/portfolio/Seo';
 import Link from 'next/link';
 
 const categoryNotes: Record<string, string> = {
@@ -13,13 +13,11 @@ const categoryNotes: Record<string, string> = {
 export default function SkillsPage() {
   return (
     <>
-      <Head>
-        <title>Pranay Yadav | Skills</title>
-        <meta
-          name="description"
-          content="A practical index of Pranay Yadav's engineering capabilities."
-        />
-      </Head>
+      <Seo
+        description="A practical index of Pranay Yadav's skills across TypeScript, React, Next.js, GraphQL, AI workflows, and software quality."
+        path="/skills"
+        title="Skills"
+      />
 
       <section className="page-intro" data-od-id="skills-hero">
         <p className="eyebrow">Skills</p>

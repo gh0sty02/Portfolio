@@ -196,18 +196,19 @@ img {
   letter-spacing: -0.045em;
 }
 
+.home-greeting {
+  margin: 0;
+  color: var(--fg);
+  font: 600 clamp(0.85rem, 1.3vw, 1rem) / 1.35 var(--font-body);
+  letter-spacing: 0.01em;
+}
+
 .page-lead {
   max-width: 42rem;
   margin: 0;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.7;
-}
-
-.current-role {
-  margin: 1.25rem 0 0;
-  color: var(--muted);
-  font: 0.75rem/1.4 var(--font-mono);
 }
 
 .back-link,
@@ -585,23 +586,28 @@ img {
 
 @media (max-width: 680px) {
   .site-header {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 
   .site-actions {
-    display: block;
-    margin-top: 1.25rem;
+    display: contents;
   }
 
   .site-nav {
     display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
     grid-template-columns: repeat(3, max-content);
     justify-content: flex-start;
-    margin-top: 0;
+    margin-top: 1.25rem;
   }
 
   .theme-toggle {
-    margin-top: 1rem;
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
   }
 
   .project-shelf,

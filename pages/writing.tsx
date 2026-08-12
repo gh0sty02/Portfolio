@@ -1,13 +1,14 @@
 import { publishedArticles, writingLinks } from 'data/portfolio';
-import Head from 'next/head';
+import { Seo } from '@/components/portfolio/Seo';
 
 export default function WritingPage() {
   return (
     <>
-      <Head>
-        <title>Pranay Yadav | Writing</title>
-        <meta name="description" content="Engineering notes and public writing by Pranay Yadav." />
-      </Head>
+      <Seo
+        description="Engineering notes and public writing by Pranay Yadav on JavaScript, algorithms, AI assistants, and maintainable product systems."
+        path="/writing"
+        title="Writing"
+      />
 
       <section className="page-intro" data-od-id="writing-hero">
         <p className="eyebrow">Writing</p>

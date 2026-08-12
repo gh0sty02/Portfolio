@@ -1,16 +1,14 @@
-import Head from 'next/head';
+import { Seo } from '@/components/portfolio/Seo';
 import Link from 'next/link';
 
 export default function AboutPage() {
   return (
     <>
-      <Head>
-        <title>Pranay Yadav | About</title>
-        <meta
-          name="description"
-          content="How Pranay Yadav approaches dependable product engineering."
-        />
-      </Head>
+      <Seo
+        description="How Pranay Yadav approaches dependable product engineering, from the user path to safer releases."
+        path="/about"
+        title="About"
+      />
 
       <article className="article-page" data-od-id="about-article">
         <p className="eyebrow">About</p>

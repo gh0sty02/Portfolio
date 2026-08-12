@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Pranay Yadav - Senior Software Engineer</title>
+  <desc id="desc">A dark editorial social card for Pranay Yadav's portfolio.</desc>
+  <rect width="1200" height="630" fill="#1d1f24"/>
+  <rect x="54" y="54" width="1092" height="522" fill="none" stroke="#4b4f59" stroke-width="2"/>
+  <text x="100" y="130" fill="#adb2bd" font-family="Arial, sans-serif" font-size="24" letter-spacing="4">PRANAY YADAV</text>
+  <text x="100" y="250" fill="#f1f2f5" font-family="Georgia, serif" font-size="86" letter-spacing="-3">Projects, with the</text>
+  <text x="100" y="344" fill="#f1f2f5" font-family="Georgia, serif" font-size="86" letter-spacing="-3">engineering behind them.</text>
+  <text x="100" y="435" fill="#adb2bd" font-family="Arial, sans-serif" font-size="31">Senior Software Engineer at Dentsu</text>
+  <path d="M100 494h196" stroke="#4b4f59" stroke-width="2"/>
+  <text x="100" y="535" fill="#adb2bd" font-family="Arial, sans-serif" font-size="23">React · TypeScript · Next.js · GraphQL</text>
+  <rect x="1014" y="407" width="76" height="76" fill="#214cff"/>
+  <path d="m1036 425 24 20-24 20" fill="none" stroke="#f1f2f5" stroke-width="9"/>
+  <path d="M1064 465h17" fill="none" stroke="#f1f2f5" stroke-width="9"/>
+</svg>

@@ -1,33 +1,49 @@
-import { featuredProjects } from '@/data/portfolio';
+import { Seo } from '@/components/portfolio/Seo';
+import { featuredProjects, profile, siteUrl } from '@/data/portfolio';
 import type { NextPage } from 'next';
-import Head from 'next/head';
 import Image from 'next/image';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: siteUrl,
+  jobTitle: 'Senior Software Engineer',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Dentsu',
+  },
+  sameAs: [
+    'https://github.com/gh0sty02',
+    'https://www.linkedin.com/in/pranayyadav02/',
+    'https://pranayyadav.hashnode.dev/',
+  ],
+};
 
 const Home: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Work | Pranay Yadav</title>
-        <meta
-          name="description"
-          content="Selected engineering work by Pranay Yadav."
-        />
-      </Head>
+      <Seo
+        description="Portfolio of Pranay Yadav, a Senior Software Engineer building web products, product systems, and practical engineering tools."
+        title="Projects"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        type="application/ld+json"
+      />
 
       <div data-od-id="work-page">
         <section className="page-intro" data-od-id="work-hero">
-          <p className="eyebrow" data-od-id="work-hero-eyebrow">
-            Projects
+          <p className="home-greeting" data-od-id="work-hero-eyebrow">
+            Hi, I&apos;m Pranay.
           </p>
           <h1 className="page-title" data-od-id="work-title">
             Projects, with the engineering behind them.
           </h1>
           <p className="page-lead" data-od-id="work-hero-copy">
-            I build web products, the systems that support them, and practical
-            tools that help teams ship with confidence.
-          </p>
-          <p className="current-role" data-od-id="work-current-role">
-            Currently: Senior Software Engineer at Dentsu
+            I&apos;m a Senior Software Engineer at Dentsu, building web products,
+            the systems that support them, and practical tools that help teams
+            ship with confidence.
           </p>
         </section>
 
