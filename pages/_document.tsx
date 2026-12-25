@@ -26,7 +26,9 @@ class MyDocument extends Document {
     return (
       <Html data-scroll-behavior="smooth" lang="en">
         <Head>
+          <link href="/favicon.ico" rel="icon" sizes="48x48" />
           <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+          <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
           <meta content="#f4f4ee" name="theme-color" />
           <script dangerouslySetInnerHTML={{ __html: themeInitializer }} />
         </Head>
