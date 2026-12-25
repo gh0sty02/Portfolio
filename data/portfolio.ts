@@ -152,7 +152,7 @@ export const workEntries: WorkEntry[] = [
     kind: 'Professional work',
     summary:
       'Several applications read the same data, so one careless edit travels a long way. Edits now stay in checked drafts until someone publishes them, with earlier versions kept.',
-    role: 'I contributed to the interface and the API',
+    role: 'I built core features of the interface and the API',
     note: 'When two people edit at once, the interface and the API both have to recognise the conflict.',
   },
   {

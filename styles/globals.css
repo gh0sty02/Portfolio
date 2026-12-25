@@ -419,6 +419,12 @@ a:hover {
   margin-top: 8px;
 }
 
+.prose mark {
+  padding: 1px 4px;
+  background: var(--focus);
+  color: var(--surface);
+}
+
 .table {
   overflow-x: auto;
 }

@@ -124,8 +124,7 @@ export function getWork(): Work[] {
       ...entry,
       ...(meta?.title && { title: meta.title }),
       ...(meta?.summary && { summary: meta.summary }),
-      ...(meta?.proof && { proof: meta.proof }),
-      ...(meta?.proofNote && { proofNote: meta.proofNote }),
+      ...(meta?.proof && { proof: meta.proof, proofNote: meta.proofNote ?? '' }),
       href: meta ? `/work/${entry.slug}` : null,
     };
   });
