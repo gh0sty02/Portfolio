@@ -8,8 +8,9 @@ import { useEffect, useRef, useState } from 'react';
 type Line = { kind: 'input' | 'output'; text: string };
 
 const SECTION_COMMANDS: Record<string, string> = {
-  work: '/',
-  projects: '/',
+  work: '/work',
+  projects: '/work',
+  services: '/services',
   about: '/about',
   experience: '/experience',
   skills: '/skills',
@@ -64,7 +65,7 @@ export function CommandPalette() {
 
     if (command === 'help') {
       output.push(
-        'help, whoami, about, work, experience, skills, writing, contact, resume, links, sudo hire-me, clear, exit'
+        'help, whoami, about, work, services, experience, skills, writing, contact, resume, links, sudo hire-me, clear, exit'
       );
     } else if (command === 'whoami') {
       output.push(`${profile.name} - ${profile.role}, ${profile.location}.`);
@@ -111,7 +112,7 @@ export function CommandPalette() {
   return (
     <DialogPrimitive.Root onOpenChange={setOpen} open={open}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-[70] bg-foreground/40" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[70] bg-black/50" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           className="fixed left-1/2 top-24 z-[70] w-[92vw] max-w-lg -translate-x-1/2 border border-border bg-background font-mono text-sm text-foreground shadow-lg"

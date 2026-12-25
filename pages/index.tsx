@@ -1,7 +1,16 @@
+import { ArticleList } from '@/components/portfolio/ArticleList';
 import { Seo } from '@/components/portfolio/Seo';
-import { featuredProjects, profile, siteUrl } from '@/data/portfolio';
+import { WorkLog } from '@/components/portfolio/WorkLog';
+import {
+  enquiryUrl,
+  experienceRecords,
+  profile,
+  services,
+  siteUrl,
+  workEntries,
+} from '@/data/portfolio';
 import type { NextPage } from 'next';
-import Image from 'next/image';
+import Link from 'next/link';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -24,88 +33,67 @@ const Home: NextPage = () => {
   return (
     <>
       <Seo
-        description="Portfolio of Pranay Yadav, a Senior Software Engineer building web products, product systems, and practical engineering tools."
-        title="Projects"
+        description="Pranay Yadav is a senior full-stack and AI engineer who builds web products, AI systems and automation for startups and software agencies."
+        title="Senior full-stack and AI engineer"
       />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         type="application/ld+json"
       />
 
-      <div data-od-id="work-page">
-        <section className="page-intro" data-od-id="work-hero">
-          <p className="home-greeting" data-od-id="work-hero-eyebrow">
-            Hi, I&apos;m Pranay.
-          </p>
-          <h1 className="page-title" data-od-id="work-title">
-            Projects, with the engineering behind them.
-          </h1>
-          <p className="page-lead" data-od-id="work-hero-copy">
-            I&apos;m a Senior Software Engineer at Dentsu, building web products,
-            the systems that support them, and practical tools that help teams
-            ship with confidence.
-          </p>
-        </section>
+      <div className="sheet intro">
+        <h1>{profile.headline}</h1>
+        <p>I&apos;m Pranay, a senior full-stack and AI engineer. {profile.intro}</p>
+        <p>{profile.offer}</p>
+        <p className="link-row">
+          <a href={enquiryUrl}>Discuss a project</a>
+          <a href="#work">Explore selected work</a>
+        </p>
+      </div>
 
-        <section aria-label="Projects" data-od-id="work-projects">
-          <div className="project-shelf" data-od-id="project-shelf">
-            {featuredProjects.map((project, index) => {
-              const href = project.liveUrl ?? project.githubUrl;
+      <div className="sheet">
+        <h2 id="work">Work, by the decisions behind it</h2>
+        <WorkLog entries={workEntries} showKind />
+        <p>
+          I also built{' '}
+          <a href="https://devkit-studio.vercel.app" rel="noreferrer" target="_blank">
+            Devkit
+          </a>
+          : interview preparation with step-by-step algorithm visualisations and a bank of real
+          questions. <Link href="/work">See all work</Link>
+        </p>
 
-              if (!href) {
-                return null;
-              }
+        <h2>Writing</h2>
+        <ArticleList limit={3} />
 
-              return (
-                <a
-                  aria-label={`Open ${project.name} in a new tab`}
-                  className="project-card"
-                  data-od-id={`project-card-${project.name.toLowerCase()}`}
-                  href={href}
-                  key={project.name}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <p className="project-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <p className="project-category">{project.category}</p>
-                  <h2 data-od-id={`project-${project.name.toLowerCase()}-title`}>
-                    {project.name}
-                  </h2>
-                  <p>{project.summary}</p>
-                  <span aria-hidden="true" className="project-open">
-                    View project ↗
-                  </span>
-                  <div className="project-image">
-                    {project.image ? (
-                      <Image
-                        alt={`${project.name} product preview`}
-                        height={540}
-                        src={project.image}
-                        style={{ objectPosition: project.imagePosition ?? 'top' }}
-                        unoptimized={project.image.endsWith('.svg')}
-                        width={960}
-                      />
-                    ) : (
-                      <span className="project-placeholder">
-                        {project.name} preview coming soon
-                      </span>
-                    )}
-                  </div>
-                  <ul
-                    aria-label={`${project.name} technology stack`}
-                    className="project-tags"
-                  >
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </a>
-              );
-            })}
-          </div>
-        </section>
+        <h2>What I can help with</h2>
+        <ul className="list">
+          {services.map((service) => (
+            <li key={service.title}>
+              <strong>{service.title}.</strong> {service.summary}
+            </li>
+          ))}
+        </ul>
+        <p className="more">
+          <Link href="/services">More about services</Link>
+        </p>
+
+        <h2>Experience</h2>
+        <ul className="list">
+          {experienceRecords.map((job) => (
+            <li key={job.company}>
+              <strong>
+                {job.role}, {job.company}
+              </strong>
+              <p>
+                <span className="muted">{job.period}.</span> {job.summary}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="more">
+          <Link href="/experience">More about my experience</Link>
+        </p>
       </div>
     </>
   );

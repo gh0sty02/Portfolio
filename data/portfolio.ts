@@ -38,8 +38,26 @@ export type WritingLink = {
 export type PublishedArticle = {
   title: string;
   summary: string;
-  platform: 'Hashnode';
+  platform: 'Hashnode' | 'LinkedIn';
   url: string;
+  /** ISO date of the original post. Pages sort by it. */
+  publishedAt: string;
+};
+
+export type WorkEntry = {
+  id: string;
+  title: string;
+  kind: 'Professional work' | 'Personal project';
+  problem: string;
+  decision: string;
+  note: string;
+};
+
+export type Service = {
+  title: string;
+  summary: string;
+  example: string;
+  related: { label: string; href: string }[];
 };
 
 export type ContactLink = {
@@ -70,12 +88,15 @@ export type SkillCategory = {
 
 export const profile = {
   name: 'Pranay Yadav',
-  role: 'Senior full-stack engineer',
+  role: 'Senior full-stack and AI engineer',
   focus: 'React / TypeScript / Next.js / GraphQL',
   location: 'Pune, India',
-  headline: 'Interfaces, systems, and practical product work.',
+  headline:
+    'I build reliable software, AI systems, and better ways for engineering teams to ship.',
   intro:
-    'Senior full-stack engineer building scalable, high-performance web applications across React, TypeScript, Next.js, NestJS, GraphQL, and production automation.',
+    'I have spent 4+ years building enterprise web products, developer tools and AI applications with React, Next.js, TypeScript, NestJS, PostgreSQL and Python.',
+  offer:
+    'I help startups and software agencies deliver complex features, automate manual work, and add AI to existing products responsibly.',
   resumeUrl: '/api/resume',
   email: 'pranayyadav08@gmail.com',
   availability: '',
@@ -83,11 +104,103 @@ export const profile = {
 
 export const siteUrl = 'https://pranayyadav.vercel.app';
 
+export const enquiryUrl = `mailto:${profile.email}?subject=Project%20enquiry`;
+
+/** An entry links to its page once a case study with the same slug exists in data/case-studies.ts. */
+export const workEntries: WorkEntry[] = [
+  {
+    id: 'ai-software-delivery',
+    title: 'Human-supervised AI software delivery',
+    kind: 'Professional work',
+    problem:
+      'An agent told to "build this ticket" makes decisions that nobody has agreed to.',
+    decision:
+      'Split the work between specialised roles, and stop for a person at the plan, the tests and the fixes.',
+    note: 'Tests are approved before code is written, and agents are told not to edit them afterwards.',
+  },
+  {
+    id: 'client-onboarding',
+    title: 'Client onboarding automation',
+    kind: 'Professional work',
+    problem:
+      'Setting up each client meant repeating the same configuration by hand.',
+    decision:
+      'Check the whole file first, run it in batches, and retry only the rows that failed.',
+    note: 'The operator always sees every failed row. Nothing is skipped quietly.',
+  },
+  {
+    id: 'enterprise-data-platform',
+    title: 'Governed enterprise data platform',
+    kind: 'Professional work',
+    problem:
+      'Several applications read the same data, so one careless edit travels a long way.',
+    decision:
+      'Hold edits as validated drafts. Publish them as versions, with a history of who changed what.',
+    note: 'When two people edit at once, the interface and the API both have to recognise the conflict.',
+  },
+  {
+    id: 'synaptic',
+    title: 'Synaptic',
+    kind: 'Personal project',
+    problem:
+      'A single search method misses good answers. Meaning and exact wording are different things.',
+    decision:
+      'Run vector and keyword search together, then let a reranker choose between the results.',
+    note: 'Error names are the classic case. A vector search blurs them, and a keyword search does not.',
+  },
+];
+
+export const services: Service[] = [
+  {
+    title: 'Full-stack product development',
+    summary:
+      'New features, dashboards, APIs and integrations for products that already have users.',
+    example:
+      'Add a new module to a SaaS product, from the interface to the API and the data behind it.',
+    related: [
+      { label: 'Governed enterprise data platform', href: '/work#enterprise-data-platform' },
+    ],
+  },
+  {
+    title: 'AI and retrieval systems',
+    summary:
+      'Search-grounded assistants, multi-agent workflows, and the evaluation that keeps them honest.',
+    example:
+      'Let people ask questions of your documents, and show them where each answer came from.',
+    related: [
+      { label: 'Synaptic', href: '/work/synaptic' },
+      { label: 'Human-supervised AI software delivery', href: '/work#ai-software-delivery' },
+    ],
+  },
+  {
+    title: 'Workflow automation',
+    summary:
+      'Reliable tools in place of repeated data entry, checking, setup and reporting.',
+    example:
+      'Replace a manual setup checklist with a tool that checks its input and can recover from a failed step.',
+    related: [{ label: 'Client onboarding automation', href: '/work#client-onboarding' }],
+  },
+  {
+    title: 'Performance and modernisation',
+    summary:
+      'Faster data-heavy interfaces, and legacy code moved forward without disturbing its users.',
+    example:
+      'Find out why a page freezes on large files, then move the heavy work off the main thread.',
+    related: [
+      { label: 'Experience at Netskope', href: '/experience#netskope' },
+      {
+        label: 'My article on Web Workers',
+        href: 'https://pranayyadav.hashnode.dev/javascript-is-single-threaded-until-it-isnt',
+      },
+    ],
+  },
+];
+
 export const featuredProjects: FeaturedProject[] = [
   {
     name: 'Devkit',
     summary:
-      'An interactive platform for mastering algorithms and acing technical interviews. Step-by-step visualizations across 10+ algorithm patterns, paired with a curated bank of real interview questions and answers.',
+      'An interactive platform for mastering algorithms and acing technical interviews. Step-by-step visualisations across 10+ algorithm patterns, paired with a curated bank of real interview questions and answers.',
     category: 'Interview prep platform',
     status: 'ready',
     size: 'large',
@@ -176,17 +289,18 @@ export const experienceRecords: ExperienceRecord[] = [
     chapter: 'Product delivery',
     company: 'Dentsu',
     role: 'Senior Software Engineer',
-    period: 'Aug 2024 - Present',
+    period: 'August 2024 to present',
     title: 'Building products and better ways to build them',
     scope: 'Dentsu',
     summary:
-      'I build the product itself, then improve the way the team ships it. That means practical interfaces, reliable APIs, and automation that gives engineers more time for the hard parts.',
+      'Enterprise data tools, workflow automation and AI engineering, across the interface and the services behind it.',
     highlights: [
-      'Built an AI budget-forecasting tool that searches past client plans before generating recommendations, with the potential to reduce planning effort by 30 to 35%.',
-      'Created a human-reviewed coding agent that turns Jira tickets into code and tests, reducing development time per ticket by 60%.',
-      'Owned 45% of the first Data Definition Manager release across its React interface and NestJS GraphQL API, reducing onboarding time by 40% for more than 400 clients.',
-      'Led a three-engineer migration to GraphQL and improved client performance by 30% through better Apollo caching.',
-      'Helped connect the new product to legacy applications and resolved three critical production issues, recovering 12 hours of client downtime.',
+      'Designed a workflow in which specialised AI agents plan, test, build and review, and a person approves each important step.',
+      'Built features of a governed data platform across its React interface and NestJS GraphQL API: validated drafts, versioned publishing, CSV import and change history.',
+      'Architected a production RAG-based budget recommendation system that combines historical planning data with hybrid retrieval and evidence-grounded reasoning.',
+      'Automated repetitive client setup with checked input, batched runs, and retries for only the rows that fail.',
+      'Repaired a mismatch between the interface and the API that stopped edit conflicts from being detected.',
+      'Led three engineers in moving frontend clients to GraphQL, and improved how those clients cache data with Apollo.',
     ],
   },
   {
@@ -194,16 +308,16 @@ export const experienceRecords: ExperienceRecord[] = [
     chapter: 'Interfaces for complex work',
     company: 'Netskope',
     role: 'Frontend Developer',
-    period: 'Jun 2022 - Jul 2024',
+    period: 'June 2022 to July 2024',
     title: 'Making complex data easier to use',
     scope: 'Netskope',
     summary:
-      'I worked on dashboards and support tools for people who needed answers quickly. The job was to make heavy data, large files, and everyday troubleshooting feel clear and responsive.',
+      'Security dashboards, a support portal, and browser tools for processing very large files.',
     highlights: [
-      'Built React, TypeScript, and D3 dashboards from Figma designs, cutting diagnostic time by 50% for more than 100 users.',
-      'Designed an accessible, mobile-first support portal that reduced troubleshooting time by 65% for more than 300 clients.',
-      'Built a multi-threaded HAR file sanitizer with Web Workers, processing 100MB-plus files 50% faster without blocking the interface.',
-      'Modernized a legacy jQuery application with CSS3, ES6+, Webpack, and ESLint, cutting bundle size by 30% and load time by 35%.',
+      'Built data-heavy security dashboards with React, TypeScript and D3.',
+      'Designed a mobile-first support portal for troubleshooting, with accessibility in mind.',
+      'Built a HAR file sanitiser that uses Web Workers, so very large files do not block the interface.',
+      'Modernised a legacy jQuery application with ES6+, CSS3, Webpack and ESLint.',
     ],
   },
 ];
@@ -298,20 +412,23 @@ export const writingLinks: WritingLink[] = [
   },
 ];
 
+/** Published posts only. Add an article or a LinkedIn build log here with its exact URL and date. */
 export const publishedArticles: PublishedArticle[] = [
   {
-    title: "JavaScript Is Single-Threaded. Until It Isn't.",
+    title: "JavaScript Is Single-Threaded (Until It Isn't)",
     summary:
-      'A practical look at how JavaScript handles work beyond the main thread.',
+      'How Web Workers keep a page responsive while it processes very large files, and what they cost.',
     platform: 'Hashnode',
     url: 'https://pranayyadav.hashnode.dev/javascript-is-single-threaded-until-it-isnt',
+    publishedAt: '2026-01-07',
   },
   {
-    title: 'Algorithms Are Stalking You, and You Probably Like It.',
+    title: 'Algorithms Are Stalking You (and You Probably Like It)',
     summary:
-      'A plain-language introduction to the patterns that quietly shape everyday software.',
+      'Finding circular formulas in a spreadsheet, and the algorithms hiding in ordinary days.',
     platform: 'Hashnode',
     url: 'https://pranayyadav.hashnode.dev/algorithms-are-stalking-you-and-you-probably-like-it',
+    publishedAt: '2025-10-01',
   },
 ];
 
@@ -332,7 +449,7 @@ export const contactLinks: ContactLink[] = [
     href: 'https://www.linkedin.com/in/pranayyadav02/',
   },
   {
-    label: 'Resume',
+    label: 'Résumé',
     detail: 'PDF',
     href: profile.resumeUrl,
   },

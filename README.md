@@ -18,6 +18,13 @@ You can start editing the page by modifying `pages/index.tsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
+## Adding content
+
+- Case study: add an entry to `data/case-studies.ts` whose `slug` matches an `id` in `workEntries` (`data/portfolio.ts`), then add its URL to `public/sitemap.xml`.
+  The work entry links to the new page automatically.
+- Article or LinkedIn build log: add it to `publishedArticles` in `data/portfolio.ts` with its exact URL and date.
+- This repository is public, so add only content that is approved for publishing.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

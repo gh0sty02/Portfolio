@@ -12,11 +12,11 @@ const themeInitializer = `
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]')?.setAttribute(
         'content',
-        theme === 'dark' ? '#1d1f24' : '#fcfcfc'
+        theme === 'dark' ? '#16201a' : '#eef4ec'
       );
     } catch {
       document.documentElement.dataset.theme = 'light';
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fcfcfc');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#eef4ec');
     }
   })();
 `;
@@ -24,10 +24,10 @@ const themeInitializer = `
 class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html data-scroll-behavior="smooth" lang="en">
         <Head>
           <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-          <meta content="#fcfcfc" name="theme-color" />
+          <meta content="#eef4ec" name="theme-color" />
           <script dangerouslySetInnerHTML={{ __html: themeInitializer }} />
         </Head>
         <body>

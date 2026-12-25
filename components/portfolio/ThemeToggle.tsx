@@ -30,7 +30,7 @@ export function ThemeToggle() {
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       'content',
-      nextTheme === 'dark' ? '#1d1f24' : '#fcfcfc'
+      nextTheme === 'dark' ? '#16201a' : '#eef4ec'
     );
     window.dispatchEvent(new Event('portfolio-theme-change'));
   }
@@ -45,9 +45,9 @@ export function ThemeToggle() {
       type="button"
     >
       {theme === 'dark' ? (
-        <Sun aria-hidden="true" size={15} strokeWidth={1.5} />
+        <Sun aria-hidden="true" size={18} strokeWidth={1.5} />
       ) : (
-        <Moon aria-hidden="true" size={15} strokeWidth={1.5} />
+        <Moon aria-hidden="true" size={18} strokeWidth={1.5} />
       )}
     </button>
   );

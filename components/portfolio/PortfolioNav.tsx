@@ -1,12 +1,13 @@
 import { profile } from 'data/portfolio';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 const links = [
-  { label: 'Work', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
+  { label: 'Writing', href: '/writing' },
   { label: 'Experience', href: '/experience' },
   { label: 'About', href: '/about' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'Writing', href: '/writing' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -14,16 +15,15 @@ export function PortfolioNav() {
   const { pathname } = useRouter();
 
   return (
-    <nav aria-label="Primary navigation" className="site-nav" data-od-id="primary-navigation">
+    <nav aria-label="Primary navigation" className="site-nav">
       {links.map((link) => (
-        <a
+        <Link
           aria-current={pathname === link.href ? 'page' : undefined}
-          data-od-id={`nav-${link.label.toLowerCase()}`}
           href={link.href}
           key={link.href}
         >
           {link.label}
-        </a>
+        </Link>
       ))}
     </nav>
   );
@@ -31,10 +31,8 @@ export function PortfolioNav() {
 
 export function PortfolioWordmark() {
   return (
-    // The brief explicitly requires a real anchor href for all internal navigation.
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a className="wordmark" data-od-id="wordmark" href="/">
+    <Link className="wordmark" href="/">
       {profile.name}
-    </a>
+    </Link>
   );
 }

@@ -1,6 +1,21 @@
 import { Seo } from '@/components/portfolio/Seo';
 import Link from 'next/link';
 
+const principles = [
+  {
+    title: 'Start with the user path.',
+    text: 'Build the simple, visible path before adding machinery around it.',
+  },
+  {
+    title: 'Respect the existing system.',
+    text: 'Compatibility and maintainability are part of the feature, not cleanup work.',
+  },
+  {
+    title: 'Leave proof behind.',
+    text: 'Tests, review, and small feedback loops make change safer for the next person.',
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -10,48 +25,42 @@ export default function AboutPage() {
         title="About"
       />
 
-      <article className="article-page" data-od-id="about-article">
-        <p className="eyebrow">About</p>
-        <h1 data-od-id="about-title">Engineering that makes product work feel straightforward.</h1>
-        <p data-od-id="about-intro">
-          I build the parts of a product people use, the systems that keep them working,
-          and the details that make a release dependable.
+      <div className="sheet intro">
+        <h1>Engineering that makes product work feel straightforward</h1>
+        <p>
+          I build the parts of a product people use, the systems that keep them working, and the
+          details that make a release dependable.
+        </p>
+      </div>
+
+      <div className="sheet">
+        <h2>How I work</h2>
+        <p>
+          I like complex product problems with a clear human consequence: a validation rule that
+          saves support time, a dashboard that makes an operation understandable, or a migration
+          that leaves existing users undisturbed.
+        </p>
+        <ul className="list more">
+          {principles.map((principle) => (
+            <li key={principle.title}>
+              <strong>{principle.title}</strong> {principle.text}
+            </li>
+          ))}
+        </ul>
+
+        <h2>What I am working on</h2>
+        <p>
+          Outside product work I spend my time on AI engineering and tools for developers. I build{' '}
+          <Link href="/work/synaptic">Synaptic</Link> in the open and{' '}
+          <Link href="/writing">write about</Link> what I learn.
         </p>
 
-        <section data-od-id="about-approach">
-          <h2 data-od-id="about-approach-title">How I work</h2>
-          <p>
-            I like complex product problems with a clear human consequence: a validation rule that saves
-            support time, a dashboard that makes an operation understandable, or a migration that leaves
-            existing users undisturbed.
-          </p>
-          <ul className="principles" data-od-id="about-principles">
-            <li data-od-id="about-principle-user-path">
-              <strong>Start with the user path.</strong>
-              <span>Build the simple, visible path before adding machinery around it.</span>
-            </li>
-            <li data-od-id="about-principle-system">
-              <strong>Respect the existing system.</strong>
-              <span>Compatibility and maintainability are part of the feature, not cleanup work.</span>
-            </li>
-            <li data-od-id="about-principle-proof">
-              <strong>Leave proof behind.</strong>
-              <span>Tests, review, and small feedback loops make change safer for the next person.</span>
-            </li>
-          </ul>
-        </section>
-
-        <section data-od-id="about-next">
-          <h2 data-od-id="about-next-title">What I am looking for</h2>
-          <p>
-            I enjoy collaborative teams that care about product quality, technical clarity, and the
-            patience to make a complicated experience feel calm.
-          </p>
-          <Link className="back-link" data-od-id="about-contact-link" href="/contact">
-            Get in touch
-          </Link>
-        </section>
-      </article>
+        <h2>What I am looking for</h2>
+        <p>
+          I enjoy collaborative teams that care about product quality, technical clarity, and the
+          patience to make a complicated experience feel calm.
+        </p>
+      </div>
     </>
   );
 }

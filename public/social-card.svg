@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Pranay Yadav - Senior Software Engineer</title>
-  <desc id="desc">A dark editorial social card for Pranay Yadav's portfolio.</desc>
-  <rect width="1200" height="630" fill="#1d1f24"/>
-  <rect x="54" y="54" width="1092" height="522" fill="none" stroke="#4b4f59" stroke-width="2"/>
-  <text x="100" y="130" fill="#adb2bd" font-family="Arial, sans-serif" font-size="24" letter-spacing="4">PRANAY YADAV</text>
-  <text x="100" y="250" fill="#f1f2f5" font-family="Georgia, serif" font-size="86" letter-spacing="-3">Projects, with the</text>
-  <text x="100" y="344" fill="#f1f2f5" font-family="Georgia, serif" font-size="86" letter-spacing="-3">engineering behind them.</text>
-  <text x="100" y="435" fill="#adb2bd" font-family="Arial, sans-serif" font-size="31">Senior Software Engineer at Dentsu</text>
-  <path d="M100 494h196" stroke="#4b4f59" stroke-width="2"/>
-  <text x="100" y="535" fill="#adb2bd" font-family="Arial, sans-serif" font-size="23">React · TypeScript · Next.js · GraphQL</text>
-  <rect x="1014" y="407" width="76" height="76" fill="#214cff"/>
-  <path d="m1036 425 24 20-24 20" fill="none" stroke="#f1f2f5" stroke-width="9"/>
-  <path d="M1064 465h17" fill="none" stroke="#f1f2f5" stroke-width="9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Pranay Yadav. I build reliable software, AI systems, and better ways for engineering teams to ship.</title>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#cfdfce"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#eef4ec"/>
+  <rect y="450" width="1200" height="180" fill="#f8fbf7"/>
+  <rect y="450" width="1200" height="180" fill="url(#grid)"/>
+  <path d="M0 450H1200" stroke="#b9cbb9" stroke-width="2"/>
+  <g font-family="'STIX Two Text', Georgia, serif">
+    <text x="80" y="112" fill="#1b2a21" font-size="34" font-weight="600">Pranay Yadav</text>
+    <g fill="#1b2a21" font-size="70" font-weight="500" letter-spacing="-1">
+      <text x="80" y="220">I build reliable software, AI systems,</text>
+      <text x="80" y="300">and better ways for engineering</text>
+      <text x="80" y="380">teams to ship.</text>
+    </g>
+    <text x="80" y="553" fill="#2447a8" font-size="34" font-style="italic">Senior full-stack and AI engineer</text>
+  </g>
 </svg>
