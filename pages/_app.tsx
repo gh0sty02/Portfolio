@@ -6,10 +6,10 @@ import type { ReactElement, ReactNode } from 'react';
 import { EasterEggs } from '@/components/easter-eggs/EasterEggs';
 import { PortfolioShell } from '@/components/portfolio/PortfolioShell';
 
-const stix = localFont({
+const inter = localFont({
   src: [
-    { path: '../fonts/stix-two-text.woff2', weight: '400 700', style: 'normal' },
-    { path: '../fonts/stix-two-text-italic.woff2', weight: '400 700', style: 'italic' },
+    { path: '../fonts/inter.woff2', weight: '100 900', style: 'normal' },
+    { path: '../fonts/inter-italic.woff2', weight: '100 900', style: 'italic' },
   ],
 });
 
@@ -30,7 +30,7 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
     <>
       <style global jsx>{`
         :root {
-          --font-text: ${stix.style.fontFamily};
+          --font-text: ${inter.style.fontFamily};
         }
       `}</style>
       {getLayout(<Component {...pageProps} />)}

@@ -9,13 +9,13 @@
   <rect y="450" width="1200" height="180" fill="#f8fbf7"/>
   <rect y="450" width="1200" height="180" fill="url(#grid)"/>
   <path d="M0 450H1200" stroke="#b9cbb9" stroke-width="2"/>
-  <g font-family="'STIX Two Text', Georgia, serif">
-    <text x="80" y="112" fill="#1b2a21" font-size="34" font-weight="600">Pranay Yadav</text>
-    <g fill="#1b2a21" font-size="70" font-weight="500" letter-spacing="-1">
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="80" y="112" fill="#1b2a21" font-size="30" font-weight="600">Pranay Yadav</text>
+    <g fill="#1b2a21" font-size="60" font-weight="600" letter-spacing="-1.8">
       <text x="80" y="220">I build reliable software, AI systems,</text>
       <text x="80" y="300">and better ways for engineering</text>
       <text x="80" y="380">teams to ship.</text>
     </g>
-    <text x="80" y="553" fill="#2447a8" font-size="34" font-style="italic">Senior full-stack and AI engineer</text>
+    <text x="80" y="553" fill="#2447a8" font-size="30" font-style="italic">Senior full-stack and AI engineer</text>
   </g>
 </svg>
