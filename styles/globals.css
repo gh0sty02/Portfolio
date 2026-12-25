@@ -328,6 +328,25 @@ a:hover {
   font-weight: 600;
 }
 
+.series {
+  margin-top: 16px;
+  padding-left: 32px;
+  list-style: decimal;
+}
+
+.series li {
+  padding: 8px 0 8px 4px;
+}
+
+.series li::marker {
+  color: var(--muted);
+}
+
+.series time {
+  display: block;
+  font-size: 16px;
+}
+
 .bullets {
   margin-top: 16px;
   padding-left: 22px;

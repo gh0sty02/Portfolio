@@ -1,5 +1,6 @@
-import { ArticleList } from '@/components/portfolio/ArticleList';
+import { ArticleList, dateFormat } from '@/components/portfolio/ArticleList';
 import { Seo } from '@/components/portfolio/Seo';
+import { synapticPosts } from '@/data/portfolio';
 import Link from 'next/link';
 
 export default function WritingPage() {
@@ -23,15 +24,23 @@ export default function WritingPage() {
         <h2>Articles</h2>
         <ArticleList />
 
-        <h2>Building in public</h2>
+        <h2 id="building-synaptic">Building Synaptic</h2>
         <p>
-          I am building <Link href="/work/synaptic">Synaptic</Link>, a multi-agent AI assistant,
-          and post progress{' '}
-          <a href="https://www.linkedin.com/in/pranayyadav02/" rel="noreferrer" target="_blank">
-            on LinkedIn
-          </a>
-          .
+          Short LinkedIn posts about what broke and what I changed while building{' '}
+          <Link href="/work/synaptic">Synaptic</Link>, in reading order.
         </p>
+        <ol className="series">
+          {synapticPosts.map((post) => (
+            <li key={post.url}>
+              <a href={post.url} rel="noreferrer" target="_blank">
+                {post.title}
+              </a>
+              <time className="muted" dateTime={post.publishedAt}>
+                {dateFormat.format(new Date(post.publishedAt))}
+              </time>
+            </li>
+          ))}
+        </ol>
       </div>
     </>
   );

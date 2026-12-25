@@ -61,3 +61,7 @@ Each document holds the title, the question, and its accepted or best answer, so
 
 You cannot yet list or resume past conversations.
 The interface for it exists, but it still reads sample data.
+
+## Follow the build
+
+I write about each step in [a series of short posts](/writing#building-synaptic), including the parts that went wrong.

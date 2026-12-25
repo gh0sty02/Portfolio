@@ -1,6 +1,6 @@
 import { publishedArticles } from 'data/portfolio';
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
+export const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
   timeZone: 'UTC',

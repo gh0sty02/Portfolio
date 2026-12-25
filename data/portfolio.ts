@@ -439,6 +439,105 @@ export const publishedArticles: PublishedArticle[] = [
   },
 ];
 
+/** LinkedIn posts in reading order. The page numbers them, so add new parts at the end. */
+export const synapticPosts: Pick<PublishedArticle, 'title' | 'url' | 'publishedAt'>[] = [
+  {
+    title: 'Building the ingestion pipeline',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_github-gh0sty02synaptic-share-7459652713945972737-HIZz/',
+    publishedAt: '2026-05-11',
+  },
+  {
+    title: 'What went wrong while embedding and storing the data',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-rag-buildinginpublic-share-7459660619319918592-aCTe/',
+    publishedAt: '2026-05-13',
+  },
+  {
+    title: 'The retrieval layer, and avoiding near-identical results',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-rag-buildinginpublic-share-7461370886198267904-Ah08/',
+    publishedAt: '2026-05-17',
+  },
+  {
+    title: 'The API layer and the chat interface',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-rag-buildinginpublic-share-7461470731973877760-OyaQ/',
+    publishedAt: '2026-05-20',
+  },
+  {
+    title: 'Sharing state between steps of a conversation',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7463496455522152448-zJ3M/',
+    publishedAt: '2026-05-24',
+  },
+  {
+    title: 'Fixing retrieval and adding a triage agent',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7463496379060011010-wH7z/',
+    publishedAt: '2026-05-27',
+  },
+  {
+    title: 'Short-term and long-term memory',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7465697736617754624-N8gk/',
+    publishedAt: '2026-05-31',
+  },
+  {
+    title: 'What happens between a question and its answer',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7465697804754104321-oJby/',
+    publishedAt: '2026-06-03',
+  },
+  {
+    title: 'The memory agent and the orchestrator',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_github-gh0sty02synaptic-share-7465697608389308416-cB0p/',
+    publishedAt: '2026-06-08',
+  },
+  {
+    title: 'Making follow-up questions work',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7469300865657479168-NcoJ/',
+    publishedAt: '2026-06-12',
+  },
+  {
+    title: 'Deciding what fits in the context window',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-langgraph-rag-share-7475266827728883712-0fgS/',
+    publishedAt: '2026-06-24',
+  },
+  {
+    title: 'Searching with a made-up answer (HyDE)',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-rag-hyde-share-7487603903815925760-bHgu/',
+    publishedAt: '2026-07-28',
+  },
+  {
+    title: 'Measuring answers with RAGAS',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_aiengineering-rag-ragas-share-7487604464795856896-7D56/',
+    publishedAt: '2026-07-31',
+  },
+  {
+    title: 'Adding keyword search for exact matches',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_rag-informationretrieval-aiengineering-share-7490510937578192897-iW0S/',
+    publishedAt: '2026-08-05',
+  },
+  {
+    title: 'Combining two rankings with different scores',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_rag-hybridsearch-aiengineering-share-7490511663864066048-3DsW/',
+    publishedAt: '2026-08-07',
+  },
+  {
+    title: 'Two problems that quietly broke hybrid search',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_rag-aiengineering-debugging-share-7490512458625986560-SpJ_/',
+    publishedAt: '2026-08-10',
+  },
+  {
+    title: "My test said the search was fine. It wasn't",
+    url: 'https://www.linkedin.com/posts/pranayyadav02_rag-postgres-evals-ugcPost-7536379247158980608-8EUz/',
+    publishedAt: '2026-12-09',
+  },
+  {
+    title: 'The answer was found and still never arrived',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_rag-llm-buildinginpublic-share-7536850559425802240-C6BI/',
+    publishedAt: '2026-12-11',
+  },
+  {
+    title: 'A bigger safety test for the guardrails',
+    url: 'https://www.linkedin.com/posts/pranayyadav02_llmsecurity-rag-buildinginpublic-share-7542168697281581056-bnzt/',
+    publishedAt: '2026-12-25',
+  },
+];
+
 export const contactLinks: ContactLink[] = [
   {
     label: 'Email',
