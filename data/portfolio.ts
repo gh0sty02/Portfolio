@@ -45,19 +45,25 @@ export type PublishedArticle = {
 };
 
 export type WorkEntry = {
-  id: string;
+  slug: string;
   title: string;
   kind: 'Professional work' | 'Personal project';
-  problem: string;
-  decision: string;
+  /** One sentence: the problem and what changed. */
+  summary: string;
+  role: string;
+  /** One approved fact, with its scope in proofNote. */
+  proof?: string;
+  proofNote?: string;
   note: string;
 };
 
 export type Service = {
   title: string;
-  summary: string;
-  example: string;
-  related: { label: string; href: string }[];
+  problem: string;
+  deliverable: string;
+  /** Slugs from workEntries. */
+  work: string[];
+  links?: { label: string; href: string }[];
 };
 
 export type ContactLink = {
@@ -91,12 +97,11 @@ export const profile = {
   role: 'Senior full-stack and AI engineer',
   focus: 'React / TypeScript / Next.js / GraphQL',
   location: 'Pune, India',
-  headline:
-    'I build reliable software, AI systems, and better ways for engineering teams to ship.',
+  headline: 'I build AI-powered tools and full-stack products.',
   intro:
     'I have spent 4+ years building enterprise web products, developer tools and AI applications with React, Next.js, TypeScript, NestJS, PostgreSQL and Python.',
   offer:
-    'I help startups and software agencies deliver complex features, automate manual work, and add AI to existing products responsibly.',
+    'helping teams automate manual workflows, build reliable AI applications, and ship complex web products.',
   resumeUrl: '/api/resume',
   email: 'pranayyadav08@gmail.com',
   availability: '',
@@ -106,87 +111,89 @@ export const siteUrl = 'https://pranayyadav.vercel.app';
 
 export const enquiryUrl = `mailto:${profile.email}?subject=Project%20enquiry`;
 
-/** An entry links to its page once a case study with the same slug exists in data/case-studies.ts. */
+/**
+ * Public card text, in display order. The home page shows the first three.
+ * An entry links to a page once content/case-studies has a published file with the same slug.
+ */
 export const workEntries: WorkEntry[] = [
   {
-    id: 'ai-software-delivery',
-    title: 'Human-supervised AI software delivery',
+    slug: 'client-onboarding-automation',
+    title: 'Automated client onboarding',
     kind: 'Professional work',
-    problem:
-      'An agent told to "build this ticket" makes decisions that nobody has agreed to.',
-    decision:
-      'Split the work between specialised roles, and stop for a person at the plan, the tests and the fixes.',
-    note: 'Tests are approved before code is written, and agents are told not to edit them afterwards.',
-  },
-  {
-    id: 'client-onboarding',
-    title: 'Client onboarding automation',
-    kind: 'Professional work',
-    problem:
-      'Setting up each client meant repeating the same configuration by hand.',
-    decision:
-      'Check the whole file first, run it in batches, and retry only the rows that failed.',
+    summary:
+      'Setting up each client meant repeating the same configuration by hand. A file-driven tool now checks the data, configures the client in bulk, and retries only what failed.',
+    role: 'I built the tool',
     note: 'The operator always sees every failed row. Nothing is skipped quietly.',
   },
   {
-    id: 'enterprise-data-platform',
-    title: 'Governed enterprise data platform',
+    slug: 'ai-software-factory',
+    title: 'Human-supervised AI software delivery',
     kind: 'Professional work',
-    problem:
-      'Several applications read the same data, so one careless edit travels a long way.',
-    decision:
-      'Hold edits as validated drafts. Publish them as versions, with a history of who changed what.',
+    summary:
+      'A coding agent left alone makes decisions nobody agreed to. This workflow splits planning, testing, implementation and review between specialised agents, and a developer approves the key decisions.',
+    role: 'I designed and built the workflow',
+    note: 'Tests are approved before code is written, and agents are told not to edit them afterwards.',
+  },
+  {
+    slug: 'synaptic',
+    title: 'Synaptic, an AI assistant for programming questions',
+    kind: 'Personal project',
+    summary:
+      'Search was usually finding the right Stack Overflow post, and ranking was losing it. In my tests, a new ranking model fixed most of those misses.',
+    role: 'I designed and built it',
+    proof: 'The code and decision log are public',
+    proofNote:
+      'You can read why I chose each approach, what I rejected, and where I was wrong.',
+    note: 'Error names are the classic case. A search by meaning blurs them, and a keyword search does not.',
+  },
+  {
+    slug: 'enterprise-data-platform',
+    title: 'Safe publishing for shared enterprise data',
+    kind: 'Professional work',
+    summary:
+      'Several applications read the same data, so one careless edit travels a long way. Edits now stay in checked drafts until someone publishes them, with earlier versions kept.',
+    role: 'I contributed to the interface and the API',
     note: 'When two people edit at once, the interface and the API both have to recognise the conflict.',
   },
   {
-    id: 'synaptic',
-    title: 'Synaptic',
-    kind: 'Personal project',
-    problem:
-      'A single search method misses good answers. Meaning and exact wording are different things.',
-    decision:
-      'Run vector and keyword search together, then let a reranker choose between the results.',
-    note: 'Error names are the classic case. A vector search blurs them, and a keyword search does not.',
+    slug: 'rag-budget-forecasting',
+    title: 'Evidence-backed budget recommendations',
+    kind: 'Professional work',
+    summary:
+      'Planners need to know where a suggested budget comes from. This tool finds comparable past plans and explains each suggestion with its sources.',
+    role: 'I designed and built the retrieval and explanation part',
+    note: 'The figures come from an analytics model. The language model only explains them.',
   },
 ];
 
 export const services: Service[] = [
   {
-    title: 'Full-stack product development',
-    summary:
-      'New features, dashboards, APIs and integrations for products that already have users.',
-    example:
-      'Add a new module to a SaaS product, from the interface to the API and the data behind it.',
-    related: [
-      { label: 'Governed enterprise data platform', href: '/work#enterprise-data-platform' },
-    ],
+    title: 'Workflow automation',
+    problem: 'Your team repeats the same setup, checking or data entry by hand.',
+    deliverable:
+      'A tool that checks its input, does the repeated work in bulk, and shows exactly what failed so it can be tried again.',
+    work: ['client-onboarding-automation'],
   },
   {
     title: 'AI and retrieval systems',
-    summary:
-      'Search-grounded assistants, multi-agent workflows, and the evaluation that keeps them honest.',
-    example:
-      'Let people ask questions of your documents, and show them where each answer came from.',
-    related: [
-      { label: 'Synaptic', href: '/work/synaptic' },
-      { label: 'Human-supervised AI software delivery', href: '/work#ai-software-delivery' },
-    ],
+    problem: 'You want AI in your product, but you need to see where its answers come from.',
+    deliverable:
+      'An assistant or feature that searches your own content, cites its sources, and comes with tests that show how well the search works.',
+    work: ['synaptic', 'rag-budget-forecasting'],
   },
   {
-    title: 'Workflow automation',
-    summary:
-      'Reliable tools in place of repeated data entry, checking, setup and reporting.',
-    example:
-      'Replace a manual setup checklist with a tool that checks its input and can recover from a failed step.',
-    related: [{ label: 'Client onboarding automation', href: '/work#client-onboarding' }],
+    title: 'Full-stack product development',
+    problem: 'A new feature touches the interface, the API and the data, and the product already has users.',
+    deliverable: 'The finished feature across all three, with tests and a safe path to release.',
+    work: ['enterprise-data-platform', 'ai-software-factory'],
   },
   {
     title: 'Performance and modernisation',
-    summary:
-      'Faster data-heavy interfaces, and legacy code moved forward without disturbing its users.',
-    example:
-      'Find out why a page freezes on large files, then move the heavy work off the main thread.',
-    related: [
+    problem: 'Your interface slows down on real data, or old code makes every change risky.',
+    deliverable:
+      'A diagnosis of what is slow, then fixes in small steps that do not disturb the people using it.',
+    work: [],
+    links: [
       { label: 'Experience at Netskope', href: '/experience#netskope' },
       {
         label: 'My article on Web Workers',

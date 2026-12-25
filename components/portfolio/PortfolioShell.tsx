@@ -30,14 +30,16 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
         {pathname === '/contact' ? null : (
           <>
             <h2>Contact</h2>
-            <p>
-              Tell me what you want to achieve and what you are working with today.
-              Write to <a href={enquiryUrl}>{profile.email}</a>.
+            <div className="work-summary">
+              <p>
+                Tell me what you want to achieve and what you are working with today.
+                Write to <a href={enquiryUrl}>{profile.email}</a>.
+              </p>
               <MarginNote>
                 Useful things to include: the problem, what should exist at the end,
                 your timeline, and any code already in place.
               </MarginNote>
-            </p>
+            </div>
           </>
         )}
         <ul className="link-row">

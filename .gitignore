@@ -45,3 +45,6 @@ yarn-error.log*
 .agent/
 .codex/
 docs/
+
+# Case studies that are not approved for publishing
+/content/drafts/

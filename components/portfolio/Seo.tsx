@@ -3,6 +3,7 @@ import Head from 'next/head';
 
 type SeoProps = {
   description: string;
+  noindex?: boolean;
   path?: string;
   title: string;
 };
@@ -10,7 +11,7 @@ type SeoProps = {
 const siteName = 'Pranay Yadav';
 const socialImage = `${siteUrl}/social-card.png`;
 
-export function Seo({ description, path = '/', title }: SeoProps) {
+export function Seo({ description, noindex = false, path = '/', title }: SeoProps) {
   const canonicalUrl = new URL(path, siteUrl).toString();
   const pageTitle = `${title} | ${siteName}`;
 
@@ -19,7 +20,7 @@ export function Seo({ description, path = '/', title }: SeoProps) {
       <title>{pageTitle}</title>
       <meta content={description} name="description" />
       <link href={canonicalUrl} rel="canonical" />
-      <meta content="index,follow" name="robots" />
+      <meta content={noindex ? 'noindex' : 'index,follow'} name="robots" />
       <meta content={pageTitle} property="og:title" />
       <meta content={description} property="og:description" />
       <meta content="website" property="og:type" />

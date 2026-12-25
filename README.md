@@ -20,8 +20,10 @@ The `pages/api` directory is mapped to `/api/*`. Files in this directory are tre
 
 ## Adding content
 
-- Case study: add an entry to `data/case-studies.ts` whose `slug` matches an `id` in `workEntries` (`data/portfolio.ts`), then add its URL to `public/sitemap.xml`.
-  The work entry links to the new page automatically.
+- Case study: add a Markdown file to `content/case-studies/` with `draft: false` and a `slug` from `workEntries` in `data/portfolio.ts`, then add its URL to `public/sitemap.xml`.
+  The card and the page header share one title, summary and proof point.
+- Drafts: keep them in `content/drafts/`, which Git ignores.
+  Run `CASE_STUDY_DRAFTS=1 npm run dev` to see them locally.
 - Article or LinkedIn build log: add it to `publishedArticles` in `data/portfolio.ts` with its exact URL and date.
 - This repository is public, so add only content that is approved for publishing.
 

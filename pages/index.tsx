@@ -1,15 +1,14 @@
 import { ArticleList } from '@/components/portfolio/ArticleList';
 import { Seo } from '@/components/portfolio/Seo';
-import { WorkLog } from '@/components/portfolio/WorkLog';
+import { WorkList } from '@/components/portfolio/WorkList';
 import {
-  enquiryUrl,
   experienceRecords,
   profile,
   services,
   siteUrl,
-  workEntries,
 } from '@/data/portfolio';
-import type { NextPage } from 'next';
+import { getWork, type Work } from '@/lib/case-studies';
+import type { GetStaticProps } from 'next';
 import Link from 'next/link';
 
 const personSchema = {
@@ -29,7 +28,13 @@ const personSchema = {
   ],
 };
 
-const Home: NextPage = () => {
+type HomeProps = { work: Work[] };
+
+export const getStaticProps: GetStaticProps<HomeProps> = () => ({
+  props: { work: getWork().slice(0, 3) },
+});
+
+export default function Home({ work }: HomeProps) {
   return (
     <>
       <Seo
@@ -43,24 +48,22 @@ const Home: NextPage = () => {
 
       <div className="sheet intro">
         <h1>{profile.headline}</h1>
-        <p>I&apos;m Pranay, a senior full-stack and AI engineer. {profile.intro}</p>
-        <p>{profile.offer}</p>
+        <p>
+          I&apos;m {profile.name}, a senior software engineer {profile.offer}
+        </p>
         <p className="link-row">
-          <a href={enquiryUrl}>Discuss a project</a>
-          <a href="#work">Explore selected work</a>
+          <Link className="button" href="/contact">
+            Discuss a project
+          </Link>
+          <a href="#work">See selected work</a>
         </p>
       </div>
 
       <div className="sheet">
-        <h2 id="work">Work, by the decisions behind it</h2>
-        <WorkLog entries={workEntries} showKind />
-        <p>
-          I also built{' '}
-          <a href="https://devkit-studio.vercel.app" rel="noreferrer" target="_blank">
-            Devkit
-          </a>
-          : interview preparation with step-by-step algorithm visualisations and a bank of real
-          questions. <Link href="/work">See all work</Link>
+        <h2 id="work">Selected work</h2>
+        <WorkList work={work} />
+        <p className="more">
+          <Link href="/work">See all work</Link>
         </p>
 
         <h2>Writing</h2>
@@ -70,7 +73,7 @@ const Home: NextPage = () => {
         <ul className="list">
           {services.map((service) => (
             <li key={service.title}>
-              <strong>{service.title}.</strong> {service.summary}
+              <strong>{service.title}.</strong> {service.problem}
             </li>
           ))}
         </ul>
@@ -97,6 +100,4 @@ const Home: NextPage = () => {
       </div>
     </>
   );
-};
-
-export default Home;
+}

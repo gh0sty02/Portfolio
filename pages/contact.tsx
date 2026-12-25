@@ -13,14 +13,12 @@ export default function ContactPage() {
 
       <div className="sheet intro">
         <h1>Tell me what you want to achieve</h1>
-        <p>
-          Email is the quickest way to reach me about a project, an agency partnership or a role.
-        </p>
+        <p>Email me about a project, an agency partnership or a role.</p>
       </div>
 
       <div className="sheet">
         <div className="more">
-          <a className="contact-email" href={enquiryUrl}>
+          <a className="button" href={enquiryUrl}>
             {profile.email}
           </a>
           <CopyEmailButton email={profile.email} />

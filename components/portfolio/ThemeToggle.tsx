@@ -30,7 +30,7 @@ export function ThemeToggle() {
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       'content',
-      nextTheme === 'dark' ? '#16201a' : '#eef4ec'
+      nextTheme === 'dark' ? '#16201a' : '#f4f4ee'
     );
     window.dispatchEvent(new Event('portfolio-theme-change'));
   }

@@ -1,36 +1,35 @@
 import { Seo } from '@/components/portfolio/Seo';
-import { WorkLog } from '@/components/portfolio/WorkLog';
-import { featuredProjects, workEntries } from '@/data/portfolio';
+import { WorkList } from '@/components/portfolio/WorkList';
+import { featuredProjects } from '@/data/portfolio';
+import { getWork, type Work } from '@/lib/case-studies';
+import type { GetStaticProps } from 'next';
 
-const professional = workEntries.filter((entry) => entry.kind === 'Professional work');
-const personal = workEntries.filter((entry) => entry.kind === 'Personal project');
-const otherProjects = featuredProjects.filter(
-  (project) => !workEntries.some((entry) => entry.title === project.name)
-);
+type WorkPageProps = { work: Work[] };
 
-export default function WorkPage() {
+export const getStaticProps: GetStaticProps<WorkPageProps> = () => ({ props: { work: getWork() } });
+
+const otherProjects = featuredProjects.filter((project) => project.name !== 'Synaptic');
+
+export default function WorkPage({ work }: WorkPageProps) {
   return (
     <>
       <Seo
-        description="Professional work and personal projects by Pranay Yadav, each explained by the problem and the decision that solved it."
+        description="Work by Pranay Yadav: client onboarding automation, human-supervised AI software delivery, AI search, and enterprise data tools."
         path="/work"
         title="Work"
       />
 
       <div className="sheet intro">
-        <h1>Work, by the decisions behind it</h1>
+        <h1>Work, and the decisions behind it</h1>
         <p>
           Professional work was done as an employee, so I describe the engineering and leave out
-          private details. Personal projects are my own, and most of the code is public.
+          private details. Personal projects are my own.
         </p>
       </div>
 
       <div className="sheet">
-        <h2>Professional work</h2>
-        <WorkLog entries={professional} />
-
-        <h2>Personal projects</h2>
-        <WorkLog entries={personal} />
+        <h2>Selected work</h2>
+        <WorkList work={work} />
 
         <h2>More projects</h2>
         <ul className="list">

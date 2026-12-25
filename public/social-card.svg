@@ -1,20 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
-  <title id="title">Pranay Yadav. I build reliable software, AI systems, and better ways for engineering teams to ship.</title>
+  <title id="title">Pranay Yadav. I build AI-powered tools and full-stack products.</title>
   <defs>
     <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M30 0H0V30" fill="none" stroke="#cfdfce"/>
+      <path d="M30 0H0V30" fill="none" stroke="#dde2d6"/>
     </pattern>
   </defs>
-  <rect width="1200" height="630" fill="#eef4ec"/>
-  <rect y="450" width="1200" height="180" fill="#f8fbf7"/>
+  <rect width="1200" height="630" fill="#f4f4ee"/>
+  <rect y="450" width="1200" height="180" fill="#fcfcf9"/>
   <rect y="450" width="1200" height="180" fill="url(#grid)"/>
-  <path d="M0 450H1200" stroke="#b9cbb9" stroke-width="2"/>
+  <path d="M0 450H1200" stroke="#c1cabb" stroke-width="2"/>
   <g font-family="Inter, Arial, sans-serif">
     <text x="80" y="112" fill="#1b2a21" font-size="30" font-weight="600">Pranay Yadav</text>
     <g fill="#1b2a21" font-size="60" font-weight="600" letter-spacing="-1.8">
-      <text x="80" y="220">I build reliable software, AI systems,</text>
-      <text x="80" y="300">and better ways for engineering</text>
-      <text x="80" y="380">teams to ship.</text>
+      <text x="80" y="250">I build AI-powered tools</text>
+      <text x="80" y="330">and full-stack products.</text>
     </g>
     <text x="80" y="553" fill="#2447a8" font-size="30" font-style="italic">Senior full-stack and AI engineer</text>
   </g>
